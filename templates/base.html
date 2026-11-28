@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Campus Library Desk</title>
+<style>
+  body{font-family:Arial,sans-serif;background:#f3f5f9;margin:0;color:#222}
+  nav{background:#1f3a68;color:#fff;padding:12px 24px;display:flex;
+      justify-content:space-between;align-items:center}
+  nav a{color:#fff;margin-left:16px;text-decoration:none;font-weight:bold}
+  .wrap{max-width:900px;margin:24px auto;padding:0 16px}
+  .card{background:#fff;padding:20px;border-radius:8px;
+        box-shadow:0 1px 4px rgba(0,0,0,.12);margin-bottom:20px}
+  table{width:100%;border-collapse:collapse}
+  th,td{padding:10px;border-bottom:1px solid #ddd;text-align:left}
+  th{background:#e8edf6}
+  .flash{padding:10px 14px;border-radius:6px;margin-bottom:12px}
+  .error{background:#fde2e2;color:#a11}
+  .success{background:#dff5e1;color:#175c20}
+  .overdue{background:#fff0f0;color:#b00;font-weight:bold}
+  .na{color:#b00;font-weight:bold}
+  button{background:#1f3a68;color:#fff;border:0;padding:7px 14px;
+         border-radius:5px;cursor:pointer}
+  input{padding:8px;margin:4px 0;width:100%;box-sizing:border-box}
+  input[type=date]{width:auto}
+</style>
+</head>
+<body>
+<nav>
+  <span>📚 Campus Library Desk</span>
+  {% if session.user_id %}
+  <span>{{ session.name }} ({{ session.role }})
+    <a href="{{ url_for('catalogue') }}">Catalogue</a>
+    <a href="{{ url_for('dashboard') }}">Dashboard</a>
+    <a href="{{ url_for('logout') }}">Logout</a></span>
+  {% endif %}
+</nav>
+<div class="wrap">
+  {% for category, message in get_flashed_messages(with_categories=true) %}
+    <div class="flash {{ category }}">{{ message }}</div>
+  {% endfor %}
+  {% block content %}{% endblock %}
+</div>
+</body>
+</html>

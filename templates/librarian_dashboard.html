@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+  <h2>All Issued Books</h2>
+  {% if issues %}
+  <table>
+    <tr><th>Student</th><th>Book ID</th><th>Title</th><th>Due Date</th><th>Status</th></tr>
+    {% for i in issues %}
+    <tr class="{{ 'overdue' if i.overdue }}">
+      <td>{{ i.full_name }} ({{ i.username }})</td><td>{{ i.book_id }}</td>
+      <td>{{ i.title }}</td><td>{{ i.due_date }}</td>
+      <td>{{ 'OVERDUE' if i.overdue else 'On time' }}</td>
+    </tr>
+    {% endfor %}
+  </table>
+  {% else %}<p>No books are currently issued.</p>{% endif %}
+</div>
+{% endblock %}

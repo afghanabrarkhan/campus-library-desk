@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+  <h2>Book Catalogue</h2>
+  <table>
+    <tr><th>Book ID</th><th>Title</th><th>Author</th>
+        <th>Copies Available</th>{% if session.role == 'student' %}<th></th>{% endif %}</tr>
+    {% for b in books %}
+    <tr>
+      <td>{{ b.book_id }}</td><td>{{ b.title }}</td><td>{{ b.author }}</td>
+      <td>{% if b.copies > 0 %}{{ b.copies }}{% else %}<span class="na">Not available</span>{% endif %}</td>
+      {% if session.role == 'student' %}
+      <td>{% if b.copies > 0 %}
+        <form method="post" action="{{ url_for('issue_book', book_id=b.book_id) }}">
+          <button>Issue</button></form>{% endif %}</td>
+      {% endif %}
+    </tr>
+    {% endfor %}
+  </table>
+</div>
+{% endblock %}

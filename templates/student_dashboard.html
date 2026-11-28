@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+  <h2>My Books</h2>
+  {% if issues %}
+  <table>
+    <tr><th>Book</th><th>Issued</th><th>Due Date</th><th>Status</th><th>Return</th></tr>
+    {% for i in issues %}
+    <tr class="{{ 'overdue' if i.overdue }}">
+      <td>{{ i.title }}</td><td>{{ i.issue_date }}</td><td>{{ i.due_date }}</td>
+      <td>{{ 'OVERDUE' if i.overdue else 'On time' }}</td>
+      <td><form method="post" action="{{ url_for('return_book', issue_id=i.id) }}">
+        <input type="date" name="return_date" value="{{ today }}" required>
+        <button>Return</button></form></td>
+    </tr>
+    {% endfor %}
+  </table>
+  {% else %}<p>You are not holding any books.</p>{% endif %}
+</div>
+<div class="card">
+  <h3>Return History</h3>
+  {% if history %}
+  <table>
+    <tr><th>Book</th><th>Issued</th><th>Returned</th><th>Fine (Rs.)</th></tr>
+    {% for h in history %}
+    <tr><td>{{ h.title }}</td><td>{{ h.issue_date }}</td>
+        <td>{{ h.return_date }}</td><td>{{ h.fine }}</td></tr>
+    {% endfor %}
+  </table>
+  {% else %}<p>No returned books yet.</p>{% endif %}
+</div>
+{% endblock %}

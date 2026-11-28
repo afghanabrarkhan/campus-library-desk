@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card" style="max-width:380px;margin:40px auto">
+  <h2>Login</h2>
+  <form method="post">
+    <label>Username</label>
+    <input name="username" required autofocus>
+    <label>Password</label>
+    <input name="password" type="password" required>
+    <br><br><button type="submit">Login</button>
+  </form>
+</div>
+{% endblock %}
